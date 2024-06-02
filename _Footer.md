@@ -1,163 +1,163 @@
- 中文 | [English](https://github.com/okxlin/appstore/blob/localApps/README-en.md)
-***
+>  本教程以 /opt 为安装目录，如果安装有指定其他目录，自行替换
+>  以 halo 为例
+1. 迁移本地应用安装目录
+原目录  /opt/1panel/localApps
+迁移到 /opt/1panel/apps 下 并 localApps 改名为 local
 
-## 打赏链接
+2. 迁移本地应用资源目录
+原目录 /opt/1panel/resource/localApps
+迁移到 /opt/1panel/resource/apps 下 并 localApps 改名为 local
 
-[**点我打赏，用爱发电**](https://afdian.net/a/dockerapps)
+3. 修改目录
+在  /opt/1panel/resource/apps/local/halo 下
+metadata 目录下的 logo.png 移到上级目录，然后删除 metadata 目录
+versions 目录下的版本文件夹移动到上级目录，然后删除 versions 目录
+新版本只需要一个 README.md 所以把 版本文件夹下面的 README.md 移动到一级目录中
+修改之后的目录结构应该为
 
-[![**点我打赏，用爱发电**](https://github.com/okxlin/appstore/raw/localApps/docs/afdian-logo.png)](https://afdian.net/a/dockerapps)
-
-* * *
-## 目录
-
-- [打赏链接](#打赏链接)
-- [免责声明](#免责声明)
-  - [1. 镜像容器适配](#1-镜像容器适配)
-  - [2. 法律遵守](#2-法律遵守)
-  - [3. 免责声明接受](#3-免责声明接受)
-- [1. 简介](#1-简介)
-  - [1Panel第三方应用商店应用分类合集与介绍](#1panel第三方应用商店应用分类合集与介绍)
-- [2. 使用方式](#2-使用方式)
-  - [2.1 国内网络](#21-国内网络)
-    - [2.1.1 使用 git 命令获取应用](#211-使用-git-命令获取应用)
-    - [2.1.2 使用压缩包方式获取应用](#212-使用压缩包方式获取应用)
-  - [2.2 国际互联网络](#22-国际互联网络)
-    - [2.2.1 使用 git 命令获取应用](#221-使用-git-命令获取应用)
-    - [2.2.2 使用压缩包方式获取应用](#222-使用压缩包方式获取应用)
-- [3. 备注](#3-备注)
-- [4. 应用一览图](#4-应用一览图)
-
-
-***
-
-## 免责声明
-
-### 1. 镜像容器适配
-本项目仅针对原`docker`镜像容器运行进行针对`1Panel`应用商店的适配。我们不对任何原始镜像的有效性做出任何明示或暗示的保证或声明，并且不对使用本仓库应用所造成的任何影响负责。用户在使用本项目时应自行承担风险。
-
-### 2. 法律遵守
-用户在使用本仓库时必须遵守所在国家与地区的法律法规。某些应用可能受到特定国家法律的限制，用户需自行了解并遵守相关法律要求。本仓库不对用户违反法律法规所产生的任何后果负责。
-
-### 3. 免责声明接受
-用户在导入本仓库并使用其中的应用时，即表示用户已经阅读、理解并同意接受本免责声明的所有条款和条件。
-
-请注意，本免责声明仅针对本仓库的使用情况，并不包括其他第三方应用或服务。对于与本仓库链接的第三方内容，我们不对其准确性、完整性、可靠性或合法性负责。
-
-在使用本仓库之前，请确保已经阅读、理解并接受了本免责声明的所有条款和条件。
-
-***
-## 1. 简介
-这是一些适配`1Panel`商店`2.0`版本的docker应用配置。
-
-致力于一键运行各种 Docker 应用。无需复杂配置，享受便利和高效。
-
-### 1Panel第三方应用商店应用分类合集与介绍
-
-- https://1p.131.gs
-
-**感谢作者[@包子叔](https://github.com/baozishu)**
-
-## 2. 使用方式
-
-默认`1Panel`安装在`/opt/`路径下，如果不是按需修改以下。
-
-### 2.1 国内网络
-
-> GitHub加速方式
->> - (本仓库已添加)自建：https://github.com/hunshcn/gh-proxy
->> - https://mirror.ghproxy.com
-
-#### 2.1.1 使用 git 命令获取应用
-
-`1Panel`计划任务类型`Shell 脚本`的计划任务框里，添加并执行以下命令，或者终端运行以下命令，
-```shell
-git clone -b localApps https://mirror.ghproxy.com/https://github.com/okxlin/appstore /opt/1panel/resource/apps/local/appstore-localApps
-
-cp -rf /opt/1panel/resource/apps/local/appstore-localApps/apps/* /opt/1panel/resource/apps/local/
-
-rm -rf /opt/1panel/resource/apps/local/appstore-localApps
 ```
-
-然后应用商店刷新本地应用即可。
-
-#### 2.1.2 使用压缩包方式获取应用
-
-`1Panel`计划任务类型`Shell 脚本`的计划任务框里，添加并执行以下命令，或者终端运行以下命令，
-```shell
-wget -P /opt/1panel/resource/apps/local https://mirror.ghproxy.com/https://github.com/okxlin/appstore/archive/refs/heads/localApps.zip
-
-unzip -o -d /opt/1panel/resource/apps/local/ /opt/1panel/resource/apps/local/localApps.zip
-
-cp -rf /opt/1panel/resource/apps/local/appstore-localApps/apps/* /opt/1panel/resource/apps/local/
-
-rm -rf /opt/1panel/resource/apps/local/appstore-localApps
-
-rm -rf /opt/1panel/resource/apps/local/localApps.zip
-```
-
-然后应用商店刷新本地应用即可。
-
-### 2.2 国际互联网络
-
-#### 2.2.1 使用 git 命令获取应用
-
-`1Panel`计划任务类型`Shell 脚本`的计划任务框里，添加并执行以下命令，或者终端运行以下命令，
-```shell
-git clone -b localApps https://github.com/okxlin/appstore /opt/1panel/resource/apps/local/appstore-localApps
-
-cp -rf /opt/1panel/resource/apps/local/appstore-localApps/apps/* /opt/1panel/resource/apps/local/
-
-rm -rf /opt/1panel/resource/apps/local/appstore-localApps
-```
-
-然后应用商店刷新本地应用即可。
-
-#### 2.2.2 使用压缩包方式获取应用
-
-`1Panel`计划任务类型`Shell 脚本`的计划任务框里，添加并执行以下命令，或者终端运行以下命令，
-```shell
-wget -P /opt/1panel/resource/apps/local https://github.com/okxlin/appstore/archive/refs/heads/localApps.zip
-
-unzip -o -d /opt/1panel/resource/apps/local/ /opt/1panel/resource/apps/local/localApps.zip
-
-cp -rf /opt/1panel/resource/apps/local/appstore-localApps/apps/* /opt/1panel/resource/apps/local/
-
-rm -rf /opt/1panel/resource/apps/local/appstore-localApps
-
-rm -rf /opt/1panel/resource/apps/local/localApps.zip
-```
-
-然后应用商店刷新本地应用即可。
-
-
-## 3. 备注
-
-**未显示在本地应用列表里的，表示未完全适配应用商店面板操作**
-
-**但是支持直接终端运行。**
-
-> 本仓库应用基本支持直接 `docker-compose up` 运行
-
-以`rustdesk`为例
-
-```shell
-# 进入 rustdesk 的最新版本目录
-cd /opt/1panel/resource/apps/local/rustdesk/versions/latest/
-
-# 复制 .env.sample 为 .env
-cp .env.sample .env
-
-# 编辑 .env 文件，修改参数
-nano .env
-
-# 启动 RustDesk
-docker-compose up -d
-
-# 查看连接所需密钥
-cat ./data/hbbs/id_ed25519.pub
+├──halo 
+	├── logo.png 
+	├── data.yml <- 这个文件下面改
+	├── README.md 
+	├── 2.2.0 
+	    ├── data.yml  <- 这个文件下面改
+	    ├── data 
+	    └── docker-compose.yml // docker-compose 文件
 
 ```
 
-## 4. 应用一览图
 
-![](https://github.com/okxlin/appstore/raw/localApps/docs/app-list.png)
+5.  修改本地应用的配置
+在  /opt/1panel/resource/apps/local 下
+
+list.json 修改
+```
+{
+	"items": [
+	{
+	  "key": "halo",  
+	  "name": "Halo", 
+	  "tags": ["WebSite"], 
+	  "versions": ["2.3.2"], 
+	  "shortDescZh": "强大易用的开源建站工具", 
+	  "shortDescEn": "Powerful and easy-to-use open source website builder", 
+	  "type": "website", 
+	  "limit": 0, 
+	  "crossVersionUpdate": false, 
+	  "website": "https://halo.run/",  
+	  "github": "https://github.com/halo-dev/halo", 
+	  "document": "https://docs.halo.run/" 
+	}
+	]
+}
+```
+
+把 list.json 中的应用声明字段改为 yml ,命名为 data.yml 放在 应用一级目录下面
+例如  /opt/1panel/resource/apps/local/halo
+修改后的 data.yml
+```
+additionalProperties: ##注意这个参数
+    key: halo  
+    name: Halo  
+    tags:  
+        - WebSite  
+    shortDescZh: 强大易用的开源建站工具  
+    shortDescEn: Powerful and easy-to-use open source website builder  
+    type: website  
+    crossVersionUpdate: true  
+    limit: 0  
+    recommend: 2  
+    website: https://halo.run/  
+    github: https://github.com/halo-dev/halo  
+    document: https://docs.halo.run/
+```
+5.  修改本地应用的参数配置
+/opt/1panel/resource/apps/local/halo/2.2.0 下面的 config.json  转为 yml,名称 data.yml
+修改后的 data.yml
+```
+additionalProperties:  ##注意这个参数
+    formFields:  
+        - child:  
+            default: ""  
+            envKey: PANEL_DB_HOST  
+            labelEn: Database Service  
+            labelZh: 数据库服务  
+            required: true  
+            type: service  
+          default: mysql  
+          envKey: HALO_PLATFORM  
+          labelEn: Database Service  
+          labelZh: 数据库服务  
+          params:  
+            - envKey: HALO_DB_PORT  
+              key: mysql  
+              type: param  
+              value: "3306"  
+            - envKey: HALO_DB_PORT  
+              key: postgresql  
+              type: param  
+              value: "5432"  
+          required: true  
+          type: apps  
+          values:  
+            - label: MySQL  
+              value: mysql  
+        - default: halo  
+          envKey: PANEL_DB_NAME  
+          labelEn: Database  
+          labelZh: 数据库名  
+          random: true  
+          required: true  
+          rule: paramCommon  
+          type: text  
+        - default: halo  
+          envKey: PANEL_DB_USER  
+          labelEn: User  
+          labelZh: 数据库用户  
+          random: true  
+          required: true  
+          rule: paramCommon  
+          type: text  
+        - default: halo  
+          envKey: PANEL_DB_USER_PASSWORD  
+          labelEn: Password  
+          labelZh: 数据库用户密码  
+          random: true  
+          required: true  
+          rule: paramComplexity  
+          type: password  
+        - default: admin  
+          envKey: HALO_ADMIN  
+          labelEn: Admin Username  
+          labelZh: 超级管理员用户名  
+          required: true  
+          rule: paramCommon  
+          type: text  
+        - default: halo  
+          envKey: HALO_ADMIN_PASSWORD  
+          labelEn: Admin Password  
+          labelZh: 超级管理员密码  
+          random: true  
+          required: true  
+          rule: paramComplexity  
+          type: password  
+        - default: http://localhost:8080  
+          edit: true  
+          envKey: HALO_EXTERNAL_URL  
+          labelEn: External URL  
+          labelZh: 外部访问地址  
+          required: true  
+          rule: paramExtUrl  
+          type: text  
+        - default: 8080  
+          edit: true  
+          envKey: PANEL_APP_PORT_HTTP  
+          labelEn: Port  
+          labelZh: 端口  
+          required: true  
+          rule: paramPort  
+          type: number
+```
+
+修改完成，点击页面上的更新应用列表即可
